@@ -189,13 +189,13 @@ La página `/privacidad` explica qué datos recibe el formulario, cómo se enví
 
 ## 6. Donaciones
 
-La página `/donar` reúne las formas de colaborar con Regénesis. El botón **Quiero donar** del inicio y el enlace **Donar** del pie de página llevan siempre a esta página, que permite explicar el destino de los aportes y ofrecer alternativas. Cuando hay al menos un método de donación configurado, el header también muestra un enlace **Donar** como acción secundaria.
+La página `/donar` reúne las formas de colaborar con Regénesis. El botón **Quiero donar** del inicio y el enlace **Donar** del pie de página llevan siempre a esta página, que permite explicar el destino de los aportes y reunir las formas de colaborar disponibles. Cuando hay al menos un método de donación configurado, el header también muestra un enlace **Donar** como acción secundaria.
 
 La configuración está en `src/data/donacion.json` y se puede editar desde Pages CMS en la sección **Donaciones**:
 
 - `activa`: habilita el botón de Mercado Pago.
 - `mercadoPagoUrl`: Link de pago de Mercado Pago para aportes únicos.
-- `transferenciaAlias` / `transferenciaCvu` / `transferenciaTitular`: datos para transferencia directa.
+- `transferenciaAlias` / `transferenciaCbu` / `transferenciaBanco` / `transferenciaTitular` / `transferenciaCuit`: datos para transferencia directa.
 - `datosDeEjemplo`: muestra un aviso de que los datos de transferencia son provisionales. Se desactiva al cargar los datos reales.
 
 ### Mercado Pago
