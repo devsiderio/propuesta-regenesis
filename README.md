@@ -286,3 +286,14 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 ## Objetivo
 
 El objetivo del proyecto es desarrollar un sitio web institucional moderno, claro y accesible para Regénesis, facilitando el acceso a información sobre la organización y ofreciendo canales de contacto simples para las personas que necesiten realizar una consulta.
+
+---
+
+## Créditos
+
+El sitio fue desarrollado en el marco de prácticas profesionales de CILSA (ONG por la Inclusión), por:
+
+- [Sara Olivera](https://github.com/SaraEOlivera)
+- [Mariano Portal](https://github.com/devsiderio)
+- [Laura Cuenca](https://github.com/LauraCuenca)
+- [Alan Gutiérrez](https://github.com/AlanGutierrez39)
