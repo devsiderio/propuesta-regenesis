@@ -289,6 +289,14 @@ El objetivo del proyecto es desarrollar un sitio web institucional moderno, clar
 
 ---
 
+## Licencia
+
+El código de este sitio se distribuye bajo la licencia [MIT](./LICENSE), permisiva: permite usar, modificar y redistribuir el código siempre que se conserve el aviso de autoría.
+
+Los contenidos del sitio —textos, fotografías, imágenes, logo y demás materiales propios— son de Regénesis y quedan reservados todos sus derechos; no están cubiertos por la licencia MIT.
+
+---
+
 ## Créditos
 
 El sitio fue desarrollado en el marco de prácticas profesionales de CILSA (ONG por la Inclusión), por:
