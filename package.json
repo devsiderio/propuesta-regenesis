@@ -43,6 +43,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:links": "node scripts/check-links.mjs",
+    "monitor": "node scripts/monitor-sitio.mjs",
     "prepublishOnly": "npm test",
     "astro": "astro"
   },

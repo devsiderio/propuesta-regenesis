@@ -13,6 +13,7 @@ npm run preview
 npm run format
 npm run format:check
 npm run check:links
+npm run monitor   # revisa sitio publicado y certificado (requiere red)
 ```
 
 ## Estructura

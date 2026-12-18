@@ -77,6 +77,7 @@ npm run preview      # Servir el resultado de dist/
 npm run format       # Formatear con Prettier
 npm run format:check # Verificar formato sin modificar archivos
 npm run check:links  # Verificar enlaces y anclas internas sobre dist/
+npm run monitor      # Revisar el sitio publicado y su certificado (requiere red)
 ```
 
 ---
@@ -278,6 +279,22 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 - El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. NIC.ar sólo delega el dominio a un proveedor de DNS (Cloudflare), que es donde se cargan los registros A/AAAA del dominio raíz y el CNAME de `www` hacia `regenesis-asociacion.github.io`.
 - El workflow de CI corre en pull requests y pushes: formato, build y verificación de enlaces internos.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
+
+### Monitoreo del sitio y del certificado
+
+El workflow [`Monitoreo del sitio`](./.github/workflows/monitor.yml) corre cada 20 minutos (y a mano desde **Actions → Monitoreo del sitio → Run workflow**) y ejecuta [`scripts/monitor-sitio.mjs`](./scripts/monitor-sitio.mjs), que comprueba:
+
+- Que `https://regenesis.com.ar/` y `https://www.regenesis.com.ar/` respondan 200 y muestren el contenido del sitio.
+- Que `http://regenesis.com.ar/` redirija a HTTPS.
+- Que el certificado TLS (el que habilita el candado de HTTPS) sea válido, coincida con el dominio y venza en más de 14 días. GitHub Pages lo renueva solo; el monitoreo únicamente avisa si esa renovación falla.
+
+Si algo falla, el workflow queda en rojo y abre un Issue con la etiqueta `monitoreo` (solo uno abierto a la vez); cuando todo vuelve a responder, agrega un comentario y lo cierra. Para recibir el aviso por correo hay que tener activadas las notificaciones de Issues del repositorio. También se puede probar en local con `npm run monitor`.
+
+Tener en cuenta:
+
+- GitHub puede demorar unos minutos las ejecuciones programadas.
+- En repositorios públicos, GitHub pausa los workflows programados después de 60 días sin actividad en el repositorio; se reactivan desde Actions o con un commit. El deploy diario tiene el mismo comportamiento.
+- Mientras `regenesis.com.ar` no resuelva en DNS (ver [Pendientes](#pendientes)), el monitoreo va a informar la falla en cada revisión.
 
 ## Pendientes
 
