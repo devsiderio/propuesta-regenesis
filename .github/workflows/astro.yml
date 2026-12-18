@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [master]
+  # El deploy por push se dispara cuando el CI de master termina en verde.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
   # Rebuild diario para que las actividades pasen solas de "próximas" a
   # "realizadas" cuando cambia la fecha, aunque no haya commits nuevos.
   schedule:
@@ -20,10 +22,19 @@ concurrency:
 
 jobs:
   build:
+    # Solo publica si el CI de un push a master pasó; el rebuild diario y el
+    # disparo manual no esperan a ningún CI.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'master' &&
+      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Install, build, and upload your site
         uses: withastro/action@v6
 
