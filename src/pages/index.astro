@@ -7,6 +7,7 @@ import { isUpcoming, sortUpcoming } from "../lib/actividades";
 import { acciones } from "../lib/acciones";
 import { whatsappUrl } from "../lib/contacto";
 import { rutas } from "../lib/rutas";
+import inicio from "../data/inicio.json";
 import imagenCentral from "../assets/actividades/campamento.jpg";
 import nombreRegenesis from "../assets/por-que-regenesis.jpg";
 import mensaje from "../assets/actividades/salida-cena.jpg";
@@ -65,7 +66,7 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
         </h1>
 
         <p class="text-xl md:text-2xl mb-4 text-white/90 leading-relaxed font-light max-w-lg">
-          Centro Integral en Adicciones
+          {inicio.portada.subtitulo}
         </p>
 
         <div class="flex flex-wrap gap-3 md:gap-4 justify-center items-center mt-2">
@@ -98,30 +99,13 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
       <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div class="order-2 lg:order-1">
           <SectionHeading
-            eyebrow="Sobre nosotros"
-            title="¿Por qué nos llamamos Regénesis?"
+            eyebrow={inicio.sobreNosotros.antetitulo}
+            title={inicio.sobreNosotros.titulo}
             class="mb-6"
           />
-          <p class="text-theme-text-secondary text-lg leading-relaxed mb-6">
-            Detrás de nuestro nombre hay una convicción: toda persona tiene la capacidad de
-            reconstruir su vida y reencontrarse con aquello para lo que fue creada.
-          </p>
-
-          <p class="text-theme-text-secondary text-lg leading-relaxed mb-6">
-            Regénesis significa volver al origen. Volver a empezar. Regresar al propósito.
-          </p>
-
-          <p class="text-theme-text-secondary text-lg leading-relaxed mb-6">
-            Porque más allá del dolor, de las adicciones, de las heridas que dejan las experiencias
-            difíciles, hay algo que nunca se pierde del todo: una esencia valiosa, un propósito que
-            sigue esperando ser recuperado.
-          </p>
-
-          <p class="text-theme-text-secondary text-lg leading-relaxed mb-6">
-            Acompañamos a personas que atraviesan situaciones de consumo problemático desde una
-            mirada integral —biológica, psicológica, social y espiritual— con contención,
-            tratamiento y herramientas reales para construir una nueva forma de vivir.
-          </p>
+          {inicio.sobreNosotros.parrafos.map((parrafo) => (
+            <p class="text-theme-text-secondary text-lg leading-relaxed mb-6">{parrafo}</p>
+          ))}
         </div>
         <div class="order-1 lg:order-2">
           <div class="relative">
@@ -147,7 +131,11 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
 
   <!-- Qué hacemos -->
   <section class="section bg-gradient-to-b from-theme-primary-lighter/10 via-theme-primary-lighter/5 to-theme-surface">
-    <QueHacemosSection />
+    <QueHacemosSection
+      antetitulo={inicio.queHacemos.antetitulo}
+      titulo={inicio.queHacemos.titulo}
+      propuestas={inicio.queHacemos.propuestas}
+    />
   </section>
 
   <!-- Mensaje de acompañamiento con imagen -->
@@ -155,8 +143,8 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
     <div class="container">
       <SectionHeading
         align="center"
-        title="El cambio es posible"
-        description="Acompañamos tu proceso de recuperación"
+        title={inicio.cambioPosible.titulo}
+        description={inicio.cambioPosible.subtitulo}
         class="mb-12"
       />
 
@@ -181,18 +169,9 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
         </div>
         <!-- Contenido -->
         <div class="lg:w-1/2 space-y-6">
-          <p class="text-lg leading-relaxed text-theme-text-secondary">
-            En Regénesis acompañamos a cada persona de manera integral: cuerpo, mente, vínculos y
-            espíritu. Creemos que cada día cuenta, cada historia importa. El camino de recuperación
-            se construye paso a paso, acompañado y en comunidad. Ninguna persona debería atravesar
-            esto en soledad.
-          </p>
-          <p class="text-lg leading-relaxed text-theme-text-secondary">
-            Si hoy estás pasando un momento difícil, o alguien cercano lo está pasando, no tenés que
-            hacerlo solo. En Regénesis acompañamos procesos de recuperación completos, con avances y
-            retrocesos, desde el respeto, la escucha y la comunidad. Si vos o alguien que conocés lo
-            necesita, estamos para acompañar. El cambio es posible.
-          </p>
+          {inicio.cambioPosible.parrafos.map((parrafo) => (
+            <p class="text-lg leading-relaxed text-theme-text-secondary">{parrafo}</p>
+          ))}
           <div class="pt-6">
             <Link
               href={whatsappUrl(
@@ -200,7 +179,7 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
               )}
               iconName="arrow-right"
             >
-              Escribinos por WhatsApp
+              {inicio.cambioPosible.enlaceWhatsapp}
             </Link>
           </div>
         </div>
@@ -214,12 +193,12 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
       <div class="container">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Agenda"
-            title="Próximas actividades"
-            description="Talleres, charlas y encuentros para compartir, aprender y seguir construyendo comunidad."
+            eyebrow={inicio.proximasActividades.antetitulo}
+            title={inicio.proximasActividades.titulo}
+            description={inicio.proximasActividades.descripcion}
           />
           <Link href={rutas.actividades} variant="inline" class="gap-2 font-semibold">
-            Ver todas las actividades
+            {inicio.proximasActividades.enlace}
           </Link>
         </div>
 
@@ -234,8 +213,8 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
 
   <!-- Llamado a la acción -->
   <CallToActionSection
-    heading="Recuperarse es un camino que se construye entre todos"
-    subheading="Sumate a los talleres, charlas y encuentros que hacemos en comunidad."
+    heading={inicio.llamadoAccion.titulo}
+    subheading={inicio.llamadoAccion.subtitulo}
     primaryAction={acciones.actividades}
     backgroundImage={ctaComunidad}
   />

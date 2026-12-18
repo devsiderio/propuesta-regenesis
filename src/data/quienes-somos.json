@@ -1,0 +1,72 @@
+{
+  "portada": {
+    "titulo": "Quiénes somos",
+    "descripcion": "Regénesis es una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático y adicciones. Creemos que cada persona tiene una historia única y merece ser escuchada, comprendida y acompañada sin prejuicios."
+  },
+  "presentacion": {
+    "antetitulo": "Regénesis",
+    "titulo": "Cada historia merece nuevas oportunidades",
+    "descripcion": "Somos una asociación civil de Rosario, Santa Fe, comprometida con el abordaje de las adicciones y el acompañamiento de las personas que atraviesan situaciones de consumo problemático.",
+    "parrafo": "Buscamos promover un espacio de escucha, orientación y contención, donde cada persona pueda sentirse acompañada y encontrar herramientas para transitar su propio proceso, con respeto por su historia y sus tiempos."
+  },
+  "historia": {
+    "antetitulo": "Nuestra historia",
+    "titulo": "Un camino que se construye en comunidad",
+    "parrafos": [
+      "Nuestro nombre representa la posibilidad de un nuevo comienzo: reconocer la propia historia, recuperar la confianza y abrirse a otras oportunidades.",
+      "La historia y el recorrido de la institución siguen creciendo a través del trabajo cotidiano, el compromiso y el vínculo con la comunidad."
+    ],
+    "cita": {
+      "titulo": "¿Qué nos inspira?",
+      "texto": "La convicción de que nadie debería atravesar una situación difícil en soledad y de que el acompañamiento, los vínculos y el acceso a orientación pueden abrir nuevas posibilidades."
+    }
+  },
+  "mision": {
+    "antetitulo": "Nuestro propósito",
+    "titulo": "Misión y objetivos",
+    "descripcion": "Acompañar procesos personales desde una mirada respetuosa, promoviendo el bienestar, los vínculos y la construcción de nuevas oportunidades.",
+    "pilares": [
+      {
+        "titulo": "Acompañar",
+        "texto": "Ofrecer escucha, orientación y contención, respetando la historia y los tiempos de cada persona.",
+        "icono": "heart"
+      },
+      {
+        "titulo": "Promover el bienestar",
+        "texto": "Favorecer herramientas que contribuyan al bienestar personal y a la vida cotidiana.",
+        "icono": "sparkles"
+      },
+      {
+        "titulo": "Fortalecer vínculos",
+        "texto": "Reconocer el valor de las redes afectivas, familiares y comunitarias como apoyo.",
+        "icono": "home"
+      },
+      {
+        "titulo": "Construir oportunidades",
+        "texto": "Impulsar la autonomía y la posibilidad de proyectar nuevos caminos de vida.",
+        "icono": "sprout"
+      }
+    ]
+  },
+  "acompanamiento": {
+    "antetitulo": "Cómo acompañamos",
+    "titulo": "Cada proceso es único",
+    "descripcion": "Entendemos que cada historia es diferente. Por eso, consideramos fundamental escuchar sin juzgar, respetar los tiempos individuales y reconocer las necesidades particulares de cada persona.",
+    "enfoques": [
+      {
+        "titulo": "Escucha y orientación",
+        "texto": "Generar espacios donde las personas puedan expresar sus inquietudes y conocer opciones de acompañamiento acordes a su situación.",
+        "icono": "ear"
+      },
+      {
+        "titulo": "Redes de apoyo",
+        "texto": "Reconocer la importancia de los vínculos y del entorno comunitario en los procesos personales.",
+        "icono": "users"
+      }
+    ]
+  },
+  "llamadoAccion": {
+    "titulo": "Estamos para escucharte",
+    "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros."
+  }
+}

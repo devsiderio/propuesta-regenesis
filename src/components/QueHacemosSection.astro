@@ -2,48 +2,51 @@
 import AcompaniamientoImg from "../assets/actividades/acompanamiento.jpg";
 import biopsicosocial from "../assets/actividades/charla-escucha.jpg";
 import vidaComunidad from "../assets/actividades/taller-oficios.jpg";
+import type { ImageMetadata } from "astro";
 import Card from "./Card.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { rutas } from "../lib/rutas";
 
-const propuestas = [
-  {
-    title: "Acompañamiento integral",
-    summary:
-      "Contención, tratamiento y herramientas para personas que atraviesan consumos problemáticos",
-    image: AcompaniamientoImg,
-    link: `${rutas.informacion}#ayuda`,
-  },
-  {
-    title: "Mirada biopsicosocial y espiritual",
-    summary: "Trabajamos la persona en su totalidad: cuerpo, mente, vínculos y espíritu.",
-    image: biopsicosocial,
-    link: `${rutas.quienesSomos}#mision`,
-  },
-  {
-    title: "Vida y comunidad",
-    summary: "Promovemos vínculos saludables, responsabilidad y proyectos de vida significativos.",
-    image: vidaComunidad,
-    link: rutas.actividades,
-  },
-];
+interface PropuestaContenido {
+  titulo: string;
+  resumen: string;
+  imagen: string;
+  destino: string;
+}
+
+interface Props {
+  antetitulo?: string;
+  titulo: string;
+  propuestas: PropuestaContenido[];
+}
+
+const { antetitulo, titulo, propuestas } = Astro.props;
+
+// Las imágenes y los destinos se mantienen en código; el contenido elige
+// entre estas claves fijas desde Pages CMS.
+const imagenes: Record<string, ImageMetadata> = {
+  acompanamiento: AcompaniamientoImg,
+  escucha: biopsicosocial,
+  comunidad: vidaComunidad,
+};
+
+const destinos: Record<string, string> = {
+  ayuda: `${rutas.informacion}#ayuda`,
+  mision: `${rutas.quienesSomos}#mision`,
+  actividades: rutas.actividades,
+};
 ---
 
 <div class="container">
-  <SectionHeading
-    align="center"
-    eyebrow="Nuestras propuestas"
-    title="¿Qué hacemos en Regénesis?"
-    class="mb-12"
-  />
+  <SectionHeading align="center" eyebrow={antetitulo} title={titulo} class="mb-12" />
 
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
     {propuestas.map((propuesta) => (
       <Card
-        title={propuesta.title}
-        summary={propuesta.summary}
-        image={propuesta.image}
-        link={propuesta.link}
+        title={propuesta.titulo}
+        summary={propuesta.resumen}
+        image={imagenes[propuesta.imagen] ?? imagenes.acompanamiento}
+        link={destinos[propuesta.destino] ?? destinos.ayuda}
       />
     ))}
   </div>

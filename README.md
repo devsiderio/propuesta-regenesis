@@ -13,7 +13,7 @@ El proyecto está desarrollado con:
 - **Astro** — Framework principal para el desarrollo del sitio.
 - **TypeScript** — Tipado y mayor seguridad durante el desarrollo.
 - **Tailwind CSS v4** — Estilos y diseño responsive.
-- **Pages CMS** — Panel para administrar las actividades, los datos de pago y los datos de contacto sin tocar código.
+- **Pages CMS** — Panel para administrar las actividades, los textos de Inicio, Quiénes somos e Información, el pie de página, los datos de pago y los datos de contacto sin tocar código.
 - **Git / GitHub** — Control de versiones y trabajo colaborativo.
 - **npm** — Gestión de dependencias.
 
@@ -215,6 +215,21 @@ Si no hay URLs ni datos de transferencia, `/donar` muestra un aviso de que las d
 Mientras los datos de transferencia sean de ejemplo, `datosDeEjemplo` debe quedar en `true` para mostrar el aviso correspondiente. Al reemplazarlos por los datos reales, se pone en `false` y se carga el link de Mercado Pago cuando esté disponible.
 
 ---
+
+## Administración de textos con Pages CMS
+
+Además de las actividades, los datos de pago y los datos de contacto, desde Pages CMS se editan los textos de las páginas y del pie de página. Cada sección se guarda en un archivo JSON dentro de `src/data/` y se modifica desde el menú lateral sin tocar código:
+
+| Sección en Pages CMS   | Archivo                       | Qué incluye                                                                                                                              |
+| ---------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Inicio                 | `src/data/inicio.json`        | Portada, Sobre nosotros, Qué hacemos, El cambio es posible, Próximas actividades y llamado a la acción.                                  |
+| Quiénes somos          | `src/data/quienes-somos.json` | Portada, presentación, historia, Misión y objetivos, Cómo acompañamos y llamado a la acción.                                             |
+| Información            | `src/data/informacion.json`   | Portada, ayuda inmediata, consumos problemáticos, señales de alerta, pasos para pedir ayuda, familias, materiales y llamado a la acción. |
+| Pie de página (footer) | `src/data/footer.json`        | Párrafo descriptivo de la columna derecha.                                                                                               |
+
+Quedan en código: imágenes, íconos y colores (en los menús de selección se elige entre las opciones existentes), marca, menú de navegación, botones generales, destinos de los enlaces y textos alternativos de accesibilidad. Los datos de contacto, las redes sociales y las donaciones siguen en sus propias secciones del CMS.
+
+En **Información**, la sección de materiales se habilita sola cuando el PDF indicado en `archivo` existe dentro de `public/materiales/`. En los textos de ayuda y consulta, el número 141 se convierte automáticamente en un enlace telefónico.
 
 ## Administración de Actividades con Pages CMS
 

@@ -5,6 +5,7 @@ import { acciones } from "../lib/acciones";
 import { contacto } from "../lib/contacto";
 import { rutas } from "../lib/rutas";
 import { withBase } from "../lib/url";
+import footer from "../data/footer.json";
 ---
 
 <footer class="bg-theme-primary-darker py-8 text-white">
@@ -82,9 +83,7 @@ import { withBase } from "../lib/url";
     <!-- Tercera columna: descripción -->
     <div class="flex w-full flex-col items-center lg:w-2/5 lg:items-start">
       <p class="max-w-md text-center text-sm leading-relaxed text-white lg:max-w-none lg:text-left">
-        Acompañamos, escuchamos y ayudamos a poner en palabras lo que muchas veces cuesta nombrar. A
-        través de talleres terapéuticos, el deporte, el taller de oficios, la cocina compartida y el
-        trabajo con las familias, construimos un proceso real de recuperación, paso a paso.
+        {footer.descripcion}
       </p>
     </div>
   </div>
