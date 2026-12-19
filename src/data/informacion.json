@@ -1,0 +1,129 @@
+{
+  "portada": {
+    "titulo": "Información y orientación sobre consumos problemáticos",
+    "descripcion": "Información clara, materiales de orientación y acompañamiento para quienes atraviesan un consumo problemático y para sus familias. Pedir ayuda es un primer paso, y no hace falta darlo solo."
+  },
+  "ayudaInmediata": {
+    "titulo": "¿Necesitás hablar con alguien ahora?",
+    "texto": "La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita, anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a sus familiares y amigos. Si hay una emergencia o riesgo para la vida, llamá al 911.",
+    "boton": "Llamar al 141"
+  },
+  "consumosProblematicos": {
+    "etiquetaIndice": "Qué son los consumos problemáticos",
+    "antetitulo": "Información",
+    "titulo": "Qué son los consumos problemáticos",
+    "descripcion": "Hablamos de consumo problemático cuando el uso de una sustancia o una conducta empieza a afectar la salud, los vínculos, el estudio, el trabajo o la vida cotidiana. No depende solo de la cantidad ni de la frecuencia: importa cómo impacta en la persona y en su entorno.",
+    "parrafo": "Es un problema de salud, no una falta de voluntad ni un defecto de carácter. Tiene tratamiento, y las personas pueden recuperarse a cualquier edad y en cualquier momento.",
+    "tipos": [
+      {
+        "titulo": "Sustancias",
+        "descripcion": "Alcohol, tabaco, cannabis, cocaína, psicofármacos usados sin indicación médica y otras drogas."
+      },
+      {
+        "titulo": "Pantallas y juegos",
+        "descripcion": "Uso de celulares, redes y videojuegos que desplaza el estudio, el trabajo, el sueño o los vínculos."
+      },
+      {
+        "titulo": "Apuestas",
+        "descripcion": "Juego de azar y apuestas online que generan deudas, ocultamiento o angustia."
+      }
+    ],
+    "senalesTitulo": "Señales de alerta",
+    "senalesIntro": "Ninguna señal alcanza por sí sola para dar un diagnóstico, pero si reconocés varias, vale la pena consultar.",
+    "senales": [
+      "Cuesta controlar cuánto o cuándo se consume",
+      "El consumo ocupa cada vez más tiempo, dinero o pensamientos",
+      "Se abandonan actividades, estudios o vínculos que antes importaban",
+      "Aparecen malestar o ansiedad cuando no se puede consumir",
+      "Se consume a pesar de sus consecuencias en la salud, la familia o el trabajo",
+      "Se oculta o se minimiza lo que pasa"
+    ]
+  },
+  "necesitasAyuda": {
+    "etiquetaIndice": "Si necesitás ayuda",
+    "titulo": "Si necesitás ayuda",
+    "intro": "Si sentís que el consumo se te fue de las manos, o que te está haciendo daño, no estás solo ni sola. Pedir ayuda no te compromete a nada y no te define: es una forma de cuidarte.",
+    "pasos": [
+      {
+        "titulo": "Hablar con alguien de confianza",
+        "descripcion": "Contarle a una persona cercana lo que te pasa ayuda a dejar de cargarlo en soledad."
+      },
+      {
+        "titulo": "Pedir orientación",
+        "descripcion": "Podés llamar a la Línea 141 o acercarte a un centro de salud, sin compromiso y sin tener que decidir nada en ese momento."
+      },
+      {
+        "titulo": "Hacer una primera consulta",
+        "descripcion": "Un equipo profesional escucha tu situación y te propone opciones de acompañamiento acordes a lo que necesitás."
+      },
+      {
+        "titulo": "Armar un plan de tratamiento",
+        "descripcion": "No existe un único camino: puede incluir terapia, grupos de apoyo, tratamiento ambulatorio o internación, según cada caso."
+      }
+    ],
+    "consulta": "La consulta es confidencial. Si preferís empezar por teléfono, podés llamar al 141 en cualquier momento."
+  },
+  "familias": {
+    "etiquetaIndice": "Para familiares",
+    "antetitulo": "Para familias",
+    "titulo": "Para familiares y seres queridos",
+    "descripcion": "Cuando alguien cercano atraviesa un consumo problemático, toda la familia se ve afectada. Es normal sentir miedo, enojo, cansancio o culpa. Vos también podés pedir orientación y acompañamiento.",
+    "ayudaTitulo": "Qué te puede ayudar",
+    "ayuda": [
+      "Hablar en un momento tranquilo, sin reproches y desde la preocupación",
+      "Escuchar sin interrumpir y sin juzgar",
+      "Informarte sobre el tema y pedir orientación profesional",
+      "Cuidarte: tu bienestar también importa",
+      "Acompañar los pasos que la persona quiera dar"
+    ],
+    "evitarTitulo": "Qué conviene evitar",
+    "evitar": [
+      "Gritar, amenazar o dar un ultimátum",
+      "Etiquetar a la persona por su consumo",
+      "Esperar que cambie de un día para el otro",
+      "Cubrir las consecuencias o hacerte cargo de todo",
+      "Sentirte culpable: el consumo problemático tiene múltiples causas"
+    ],
+    "cierreTitulo": "No tenés que hacerlo solo ni sola",
+    "cierreParrafos": [
+      "Llamar al 141 también es una opción si la persona todavía no quiere pedir ayuda: un equipo profesional te orienta sobre cómo acercarte, qué decir y a dónde acudir. Cerca del 40% de las consultas a la línea las hacen familiares y amigos.",
+      "Cuidar tu propia salud y tus tiempos no es egoísmo: es parte de poder acompañar."
+    ]
+  },
+  "materiales": {
+    "etiquetaIndice": "Materiales de orientación",
+    "antetitulo": "Recursos",
+    "titulo": "Materiales de orientación",
+    "descripcion": "Guías y recursos para leer, descargar y compartir.",
+    "items": [
+      {
+        "titulo": "Guía para entender los consumos problemáticos",
+        "descripcion": "Conceptos básicos, señales de alerta y mitos frecuentes, en lenguaje simple.",
+        "archivo": "/materiales/guia-consumos-problematicos.pdf",
+        "formato": "PDF"
+      },
+      {
+        "titulo": "Cómo acompañar a un familiar",
+        "descripcion": "Pautas para conversar, poner límites y cuidarte durante el acompañamiento.",
+        "archivo": "/materiales/guia-para-familias.pdf",
+        "formato": "PDF"
+      },
+      {
+        "titulo": "Primeros pasos para pedir ayuda",
+        "descripcion": "Qué esperar de una primera consulta y qué opciones de tratamiento existen.",
+        "archivo": "/materiales/primeros-pasos.pdf",
+        "formato": "PDF"
+      },
+      {
+        "titulo": "Consumo de menor riesgo y prevención",
+        "descripcion": "Información para jóvenes, docentes y equipos que trabajan con adolescentes.",
+        "archivo": "/materiales/prevencion.pdf",
+        "formato": "PDF"
+      }
+    ]
+  },
+  "llamadoAccion": {
+    "titulo": "Estamos para escucharte",
+    "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros."
+  }
+}

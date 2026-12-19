@@ -1,0 +1,58 @@
+{
+  "portada": {
+    "subtitulo": "Centro Integral en Adicciones"
+  },
+  "sobreNosotros": {
+    "antetitulo": "Sobre nosotros",
+    "titulo": "¿Por qué nos llamamos Regénesis?",
+    "parrafos": [
+      "Detrás de nuestro nombre hay una convicción: toda persona tiene la capacidad de reconstruir su vida y reencontrarse con aquello para lo que fue creada.",
+      "Regénesis significa volver al origen. Volver a empezar. Regresar al propósito.",
+      "Porque más allá del dolor, de las adicciones, de las heridas que dejan las experiencias difíciles, hay algo que nunca se pierde del todo: una esencia valiosa, un propósito que sigue esperando ser recuperado.",
+      "Acompañamos a personas que atraviesan situaciones de consumo problemático desde una mirada integral —biológica, psicológica, social y espiritual— con contención, tratamiento y herramientas reales para construir una nueva forma de vivir."
+    ]
+  },
+  "queHacemos": {
+    "antetitulo": "Nuestras propuestas",
+    "titulo": "¿Qué hacemos en Regénesis?",
+    "propuestas": [
+      {
+        "titulo": "Acompañamiento integral",
+        "resumen": "Contención, tratamiento y herramientas para personas que atraviesan consumos problemáticos",
+        "imagen": "acompanamiento",
+        "destino": "ayuda"
+      },
+      {
+        "titulo": "Mirada biopsicosocial y espiritual",
+        "resumen": "Trabajamos la persona en su totalidad: cuerpo, mente, vínculos y espíritu.",
+        "imagen": "escucha",
+        "destino": "mision"
+      },
+      {
+        "titulo": "Vida y comunidad",
+        "resumen": "Promovemos vínculos saludables, responsabilidad y proyectos de vida significativos.",
+        "imagen": "comunidad",
+        "destino": "actividades"
+      }
+    ]
+  },
+  "cambioPosible": {
+    "titulo": "El cambio es posible",
+    "subtitulo": "Acompañamos tu proceso de recuperación",
+    "parrafos": [
+      "En Regénesis acompañamos a cada persona de manera integral: cuerpo, mente, vínculos y espíritu. Creemos que cada día cuenta, cada historia importa. El camino de recuperación se construye paso a paso, acompañado y en comunidad. Ninguna persona debería atravesar esto en soledad.",
+      "Si hoy estás pasando un momento difícil, o alguien cercano lo está pasando, no tenés que hacerlo solo. En Regénesis acompañamos procesos de recuperación completos, con avances y retrocesos, desde el respeto, la escucha y la comunidad. Si vos o alguien que conocés lo necesita, estamos para acompañar. El cambio es posible."
+    ],
+    "enlaceWhatsapp": "Escribinos por WhatsApp"
+  },
+  "proximasActividades": {
+    "antetitulo": "Agenda",
+    "titulo": "Próximas actividades",
+    "descripcion": "Talleres, charlas y encuentros para compartir, aprender y seguir construyendo comunidad.",
+    "enlace": "Ver todas las actividades"
+  },
+  "llamadoAccion": {
+    "titulo": "Recuperarse es un camino que se construye entre todos",
+    "subtitulo": "Sumate a los talleres, charlas y encuentros que hacemos en comunidad."
+  }
+}

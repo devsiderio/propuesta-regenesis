@@ -1,0 +1,77 @@
+name: Monitoreo del sitio
+
+on:
+  schedule:
+    # Cada 20 minutos: avisa si el sitio no responde o el certificado vence.
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: "monitoreo-sitio"
+  cancel-in-progress: false
+
+jobs:
+  monitoreo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configurar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Revisar sitio y certificado
+        id: revision
+        run: |
+          set +e
+          node scripts/monitor-sitio.mjs > /tmp/monitor-salida.txt 2>&1
+          estado=$?
+          cat /tmp/monitor-salida.txt
+          {
+            echo "### Monitoreo del sitio"
+            echo
+            echo '```'
+            cat /tmp/monitor-salida.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "estado=$estado" >> "$GITHUB_OUTPUT"
+          exit "$estado"
+
+      # Se ejecuta aunque la revisión falle para abrir el Issue de alerta.
+      - name: Abrir o cerrar alerta
+        if: always() && steps.revision.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ESTADO: ${{ steps.revision.outputs.estado }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create monitoreo --description "Alertas automáticas del sitio" --color "d93f0b" --force >/dev/null 2>&1 || true
+          abierto=$(gh issue list --label monitoreo --state open --limit 1 --json number --jq '.[0].number // empty')
+
+          if [ "$ESTADO" != "0" ]; then
+            if [ -z "$abierto" ]; then
+              {
+                echo "La revisión automática detectó un problema en https://regenesis.com.ar/."
+                echo
+                echo '```'
+                cat /tmp/monitor-salida.txt
+                echo '```'
+                echo
+                echo "Ejecución: $RUN_URL"
+              } > /tmp/monitor-issue.md
+              gh issue create \
+                --title "Alerta: sitio caído o certificado con problemas" \
+                --label "monitoreo" \
+                --body-file /tmp/monitor-issue.md
+            fi
+          elif [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body "El sitio y el certificado responden normalmente. Se cierra la alerta automáticamente. Ejecución: $RUN_URL"
+            gh issue close "$abierto"
+          fi

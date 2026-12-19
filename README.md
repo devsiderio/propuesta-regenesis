@@ -13,7 +13,7 @@ El proyecto está desarrollado con:
 - **Astro** — Framework principal para el desarrollo del sitio.
 - **TypeScript** — Tipado y mayor seguridad durante el desarrollo.
 - **Tailwind CSS v4** — Estilos y diseño responsive.
-- **Pages CMS** — Panel para administrar las actividades, los datos de pago y los datos de contacto sin tocar código.
+- **Pages CMS** — Panel para administrar las actividades, los textos de Inicio, Quiénes somos e Información, el pie de página, los datos de pago y los datos de contacto sin tocar código.
 - **Git / GitHub** — Control de versiones y trabajo colaborativo.
 - **npm** — Gestión de dependencias.
 
@@ -37,7 +37,7 @@ nvm use
 Clonar el repositorio:
 
 ```bash
-git clone https://github.com/SaraEOlivera/propuesta-regenesis.git
+git clone https://github.com/regenesis-asociacion/propuesta-regenesis.git
 ```
 
 Instalar las dependencias:
@@ -77,6 +77,7 @@ npm run preview      # Servir el resultado de dist/
 npm run format       # Formatear con Prettier
 npm run format:check # Verificar formato sin modificar archivos
 npm run check:links  # Verificar enlaces y anclas internas sobre dist/
+npm run monitor      # Revisar el sitio publicado y su certificado (requiere red)
 ```
 
 ---
@@ -139,7 +140,7 @@ La página `/informacion` incluye una sección de materiales descargables. Los P
 - `primeros-pasos.pdf`
 - `prevencion.pdf`
 
-La sección **Materiales de orientación** y su enlace en el índice interno se muestran recién cuando existe al menos un PDF en `public/materiales/`. Mientras no haya ninguno, la sección se oculta para no mostrar tarjetas inactivas. Al subir un PDF con el nombre correspondiente, la próxima publicación del sitio lo habilita automáticamente como descarga, respetando el `base` configurado para GitHub Pages.
+La sección **Materiales de orientación** y su enlace en el índice interno se muestran recién cuando existe al menos un PDF en `public/materiales/`. Mientras no haya ninguno, la sección se oculta para no mostrar tarjetas inactivas. Al subir un PDF con el nombre correspondiente, la próxima publicación del sitio lo habilita automáticamente como descarga, respetando la ruta base configurada en Astro.
 
 ---
 
@@ -216,6 +217,21 @@ Mientras los datos de transferencia sean de ejemplo, `datosDeEjemplo` debe queda
 
 ---
 
+## Administración de textos con Pages CMS
+
+Además de las actividades, los datos de pago y los datos de contacto, desde Pages CMS se editan los textos de las páginas y del pie de página. Cada sección se guarda en un archivo JSON dentro de `src/data/` y se modifica desde el menú lateral sin tocar código:
+
+| Sección en Pages CMS   | Archivo                       | Qué incluye                                                                                                                              |
+| ---------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Inicio                 | `src/data/inicio.json`        | Portada, Sobre nosotros, Qué hacemos, El cambio es posible, Próximas actividades y llamado a la acción.                                  |
+| Quiénes somos          | `src/data/quienes-somos.json` | Portada, presentación, historia, Misión y objetivos, Cómo acompañamos y llamado a la acción.                                             |
+| Información            | `src/data/informacion.json`   | Portada, ayuda inmediata, consumos problemáticos, señales de alerta, pasos para pedir ayuda, familias, materiales y llamado a la acción. |
+| Pie de página (footer) | `src/data/footer.json`        | Párrafo descriptivo de la columna derecha.                                                                                               |
+
+Quedan en código: imágenes, íconos y colores (en los menús de selección se elige entre las opciones existentes), marca, menú de navegación, botones generales, destinos de los enlaces y textos alternativos de accesibilidad. Los datos de contacto, las redes sociales y las donaciones siguen en sus propias secciones del CMS.
+
+En **Información**, la sección de materiales se habilita sola cuando el PDF indicado en `archivo` existe dentro de `public/materiales/`. En los textos de ayuda y consulta, el número 141 se convierte automáticamente en un enlace telefónico.
+
 ## Administración de Actividades con Pages CMS
 
 La sección `/actividades` se administra desde [Pages CMS](https://app.pagescms.org) usando el archivo `.pages.yml` del repositorio. No hace falta editar código para agregar, modificar o eliminar publicaciones.
@@ -224,7 +240,7 @@ La sección `/actividades` se administra desde [Pages CMS](https://app.pagescms.
 
 1. Ingresar a [app.pagescms.org](https://app.pagescms.org) e iniciar sesión con GitHub.
 2. Instalar la GitHub App de Pages CMS en la cuenta que administra el repositorio.
-3. Abrir el repositorio `SaraEOlivera/propuesta-regenesis` y seleccionar la rama `master`.
+3. Abrir el repositorio `regenesis-asociacion/propuesta-regenesis` y seleccionar la rama `master`.
 4. En el menú lateral aparecerá la colección **Actividades**.
 
 ### Crear o editar una actividad
@@ -260,9 +276,49 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 ## Integración continua
 
 - GitHub Actions publica en GitHub Pages al hacer push a `master` y reconstruye a diario para actualizar el estado de las actividades.
+- El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. NIC.ar sólo delega el dominio a un proveedor de DNS (Cloudflare), que es donde se cargan los registros A/AAAA del dominio raíz y el CNAME de `www` hacia `regenesis-asociacion.github.io`.
 - El workflow de CI corre en pull requests y pushes: formato, build y verificación de enlaces internos.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
+
+### Monitoreo del sitio y del certificado
+
+El workflow [`Monitoreo del sitio`](./.github/workflows/monitor.yml) corre cada 20 minutos (y a mano desde **Actions → Monitoreo del sitio → Run workflow**) y ejecuta [`scripts/monitor-sitio.mjs`](./scripts/monitor-sitio.mjs), que comprueba:
+
+- Que `https://regenesis.com.ar/` y `https://www.regenesis.com.ar/` respondan 200 y muestren el contenido del sitio.
+- Que `http://regenesis.com.ar/` redirija a HTTPS.
+- Que el certificado TLS (el que habilita el candado de HTTPS) sea válido, coincida con el dominio y venza en más de 14 días. GitHub Pages lo renueva solo; el monitoreo únicamente avisa si esa renovación falla.
+
+Si algo falla, el workflow queda en rojo y abre un Issue con la etiqueta `monitoreo` (solo uno abierto a la vez); cuando todo vuelve a responder, agrega un comentario y lo cierra. Para recibir el aviso por correo hay que tener activadas las notificaciones de Issues del repositorio. También se puede probar en local con `npm run monitor`.
+
+Tener en cuenta:
+
+- GitHub puede demorar unos minutos las ejecuciones programadas.
+- En repositorios públicos, GitHub pausa los workflows programados después de 60 días sin actividad en el repositorio; se reactivan desde Actions o con un commit. El deploy diario tiene el mismo comportamiento.
+- Mientras `regenesis.com.ar` no resuelva en DNS (ver [Pendientes](#pendientes)), el monitoreo va a informar la falla en cada revisión.
+
+## Pendientes
+
+- **Verificar el dominio en GitHub Pages.** Se hace con una cuenta _owner_ de la organización: **Organization settings → Pages → Add a domain**, cargar `regenesis.com.ar` y agregar el registro TXT `_github-pages-challenge-regenesis-asociacion.regenesis.com.ar` en el proveedor de DNS (Cloudflare). Cuando propague, _Continue verifying_ → **Verify**. Dejar el TXT de forma permanente. Evita que otra cuenta de GitHub publique un sitio en el dominio.
 
 ## Objetivo
 
 El objetivo del proyecto es desarrollar un sitio web institucional moderno, claro y accesible para Regénesis, facilitando el acceso a información sobre la organización y ofreciendo canales de contacto simples para las personas que necesiten realizar una consulta.
+
+---
+
+## Licencia
+
+El código de este sitio se distribuye bajo la licencia [MIT](./LICENSE), permisiva: permite usar, modificar y redistribuir el código siempre que se conserve el aviso de autoría.
+
+Los contenidos del sitio —textos, fotografías, imágenes, logo y demás materiales propios— son de Regénesis y quedan reservados todos sus derechos; no están cubiertos por la licencia MIT.
+
+---
+
+## Créditos
+
+El sitio fue desarrollado en el marco de prácticas profesionales de CILSA (ONG por la Inclusión), por:
+
+- [Sara Olivera](https://github.com/SaraEOlivera)
+- [Mariano Portal](https://github.com/devsiderio)
+- [Laura Cuenca](https://github.com/LauraCuenca)
+- [Alan Gutiérrez](https://github.com/AlanGutierrez39)

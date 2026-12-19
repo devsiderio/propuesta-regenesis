@@ -16,27 +16,27 @@ import SectionHeading from "../components/SectionHeading.astro";
 import { acciones } from "../lib/acciones";
 import { placeholderStyle } from "../lib/images";
 import { withBase } from "../lib/url";
-import {
-  materiales,
-  paraFamilias,
-  pasosParaPedirAyuda,
-  senalesDeAlerta,
-  sections,
-  tiposDeConsumo,
-} from "../data/informacion";
+import datos from "../data/informacion.json";
 
 // El enlace se habilita solo cuando el PDF existe en public/materiales.
 // Mientras no esté, la tarjeta se muestra como "Próximamente" sin enlace roto.
-const materialesDisponibles = materiales.map((material) => ({
+const materialesDisponibles = datos.materiales.items.map((material) => ({
   ...material,
-  disponible: existsSync(join(process.cwd(), "public", material.href.replace(/^\//, ""))),
+  disponible: existsSync(join(process.cwd(), "public", material.archivo.replace(/^\//, ""))),
 }));
 
 // La sección y su ancla se muestran recién cuando hay al menos un PDF publicado.
 const hayMateriales = materialesDisponibles.some((material) => material.disponible);
-const seccionesVisibles = sections.filter(
-  (section) => section.id !== "materiales" || hayMateriales,
-);
+const seccionesVisibles = [
+  { id: "informacion", label: datos.consumosProblematicos.etiquetaIndice },
+  { id: "ayuda", label: datos.necesitasAyuda.etiquetaIndice },
+  { id: "familias", label: datos.familias.etiquetaIndice },
+  ...(hayMateriales ? [{ id: "materiales", label: datos.materiales.etiquetaIndice }] : []),
+];
+
+// El 141 se convierte en enlace aunque el texto se edite desde Pages CMS.
+const [consultaAntes, ...consultaResto] = datos.necesitasAyuda.consulta.split("141");
+const consultaDespues = consultaResto.join("141");
 
 const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
   placeholderStyle(escuchaImage),
@@ -50,8 +50,8 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
 >
   <!-- Portada -->
   <PageHero
-    title="Información y orientación sobre consumos problemáticos"
-    description="Información clara, materiales de orientación y acompañamiento para quienes atraviesan un consumo problemático y para sus familias. Pedir ayuda es un primer paso, y no hace falta darlo solo."
+    title={datos.portada.titulo}
+    description={datos.portada.descripcion}
     image={heroInformacionImage}
     imageAlt="Grupo de personas de la comunidad de Regénesis en un encuentro"
   />
@@ -63,16 +63,12 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
         <Icon name="heart" size="xl" class="text-theme-primary-lighter flex-shrink-0" />
         <div class="flex-1 space-y-2">
           <Heading level="h2" size="section" class="text-white">
-            ¿Necesitás hablar con alguien ahora?
+            {datos.ayudaInmediata.titulo}
           </Heading>
-          <p class="text-white/90">
-            La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita,
-            anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a
-            sus familiares y amigos. Si hay una emergencia o riesgo para la vida, llamá al 911.
-          </p>
+          <p class="text-white/90">{datos.ayudaInmediata.texto}</p>
         </div>
         <Button variant="white" size="lg" href="tel:141" class="shrink-0 text-xl">
-          Llamar al 141
+          {datos.ayudaInmediata.boton}
         </Button>
       </div>
 
@@ -102,36 +98,32 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
     <div class="container">
       <SectionHeading
         align="center"
-        eyebrow="Información"
-        title="Qué son los consumos problemáticos"
-        description="Hablamos de consumo problemático cuando el uso de una sustancia o una conducta empieza a afectar la salud, los vínculos, el estudio, el trabajo o la vida cotidiana. No depende solo de la cantidad ni de la frecuencia: importa cómo impacta en la persona y en su entorno."
+        eyebrow={datos.consumosProblematicos.antetitulo}
+        title={datos.consumosProblematicos.titulo}
+        description={datos.consumosProblematicos.descripcion}
         class="mb-4"
       />
       <p class="narrow mx-auto mb-12 text-center text-base lg:text-lg text-theme-text-secondary leading-relaxed">
-        Es un problema de salud, no una falta de voluntad ni un defecto de carácter. Tiene
-        tratamiento, y las personas pueden recuperarse a cualquier edad y en cualquier momento.
+        {datos.consumosProblematicos.parrafo}
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
-        {tiposDeConsumo.map((t) => (
+        {datos.consumosProblematicos.tipos.map((tipo) => (
           <div class="card p-6 lg:p-8">
-            <h3 class="text-xl font-bold text-theme-text-primary mb-3">{t.title}</h3>
-            <p class="text-theme-text-secondary leading-relaxed">{t.description}</p>
+            <h3 class="text-xl font-bold text-theme-text-primary mb-3">{tipo.titulo}</h3>
+            <p class="text-theme-text-secondary leading-relaxed">{tipo.descripcion}</p>
           </div>
         ))}
       </div>
 
       <div class="max-w-4xl mx-auto bg-gradient-to-br from-theme-primary-lighter/20 to-theme-surface rounded-2xl p-6 lg:p-10 border border-theme-border">
         <Heading level="h3" size="page" class="mb-2">
-          Señales de alerta
+          {datos.consumosProblematicos.senalesTitulo}
         </Heading>
-        <p class="text-theme-text-secondary mb-6">
-          Ninguna señal alcanza por sí sola para dar un diagnóstico, pero si reconocés varias, vale
-          la pena consultar.
-        </p>
+        <p class="text-theme-text-secondary mb-6">{datos.consumosProblematicos.senalesIntro}</p>
         <ul class="space-y-3">
-          {senalesDeAlerta.map((s) => (
-            <CheckListItem>{s}</CheckListItem>
+          {datos.consumosProblematicos.senales.map((senal) => (
+            <CheckListItem>{senal}</CheckListItem>
           ))}
         </ul>
       </div>
@@ -157,14 +149,12 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
           />
         </div>
         <div class="space-y-6 order-1 lg:order-2">
-          <SectionHeading title="Si necesitás ayuda" />
+          <SectionHeading title={datos.necesitasAyuda.titulo} />
           <p class="text-base lg:text-lg text-theme-text-secondary leading-relaxed">
-            Si sentís que el consumo se te fue de las manos, o que te está haciendo daño, no estás
-            solo ni sola. Pedir ayuda no te compromete a nada y no te define: es una forma de
-            cuidarte.
+            {datos.necesitasAyuda.intro}
           </p>
           <ol class="space-y-5">
-            {pasosParaPedirAyuda.map((p, i) => (
+            {datos.necesitasAyuda.pasos.map((paso, i) => (
               <li class="flex items-start gap-4">
                 <span
                   class="flex-shrink-0 w-9 h-9 rounded-full bg-theme-primary-solid text-white font-bold flex items-center justify-center"
@@ -174,19 +164,23 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
                 </span>
                 <div>
                   <Heading level="h3" size="section" class="mb-1">
-                    {p.title}
+                    {paso.titulo}
                   </Heading>
-                  <p class="text-theme-text-secondary">{p.description}</p>
+                  <p class="text-theme-text-secondary">{paso.descripcion}</p>
                 </div>
               </li>
             ))}
           </ol>
           <p class="text-theme-text-secondary">
-            La consulta es confidencial. Si preferís empezar por teléfono, podés llamar al{" "}
-            <a href="tel:141" class="font-semibold text-theme-primary underline">
-              141
-            </a>{" "}
-            en cualquier momento.
+            {consultaAntes}
+            {consultaResto.length > 0 && (
+              <Fragment>
+                <a href="tel:141" class="font-semibold text-theme-primary underline">
+                  141
+                </a>
+                {consultaDespues}
+              </Fragment>
+            )}
           </p>
         </div>
       </div>
@@ -198,9 +192,9 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
     <div class="container">
       <SectionHeading
         align="center"
-        eyebrow="Para familias"
-        title="Para familiares y seres queridos"
-        description="Cuando alguien cercano atraviesa un consumo problemático, toda la familia se ve afectada. Es normal sentir miedo, enojo, cansancio o culpa. Vos también podés pedir orientación y acompañamiento."
+        eyebrow={datos.familias.antetitulo}
+        title={datos.familias.titulo}
+        description={datos.familias.descripcion}
         class="mb-12"
       />
 
@@ -210,11 +204,11 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
             <div class="w-12 h-12 rounded-2xl bg-theme-primary-solid flex items-center justify-center flex-shrink-0">
               <Icon name="check" size="lg" class="text-white" />
             </div>
-            <h3 class="text-xl font-bold text-theme-text-primary">Qué te puede ayudar</h3>
+            <h3 class="text-xl font-bold text-theme-text-primary">{datos.familias.ayudaTitulo}</h3>
           </div>
           <ul class="space-y-3">
-            {paraFamilias.hacer.map((t) => (
-              <CheckListItem>{t}</CheckListItem>
+            {datos.familias.ayuda.map((texto) => (
+              <CheckListItem>{texto}</CheckListItem>
             ))}
           </ul>
         </div>
@@ -224,11 +218,11 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
             <div class="w-12 h-12 rounded-2xl bg-[color:var(--color-theme-accent-orange)] flex items-center justify-center flex-shrink-0">
               <Icon name="star" size="lg" class="text-white" />
             </div>
-            <h3 class="text-xl font-bold text-theme-text-primary">Qué conviene evitar</h3>
+            <h3 class="text-xl font-bold text-theme-text-primary">{datos.familias.evitarTitulo}</h3>
           </div>
           <ul class="space-y-3">
-            {paraFamilias.evitar.map((t) => (
-              <CheckListItem>{t}</CheckListItem>
+            {datos.familias.evitar.map((texto) => (
+              <CheckListItem>{texto}</CheckListItem>
             ))}
           </ul>
         </div>
@@ -246,16 +240,11 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
         />
         <div class="space-y-4">
           <Heading level="h3" size="page">
-            No tenés que hacerlo solo ni sola
+            {datos.familias.cierreTitulo}
           </Heading>
-          <p class="text-theme-text-secondary leading-relaxed">
-            Llamar al 141 también es una opción si la persona todavía no quiere pedir ayuda: un
-            equipo profesional te orienta sobre cómo acercarte, qué decir y a dónde acudir. Cerca
-            del 40% de las consultas a la línea las hacen familiares y amigos.
-          </p>
-          <p class="text-theme-text-secondary leading-relaxed">
-            Cuidar tu propia salud y tus tiempos no es egoísmo: es parte de poder acompañar.
-          </p>
+          {datos.familias.cierreParrafos.map((parrafo) => (
+            <p class="text-theme-text-secondary leading-relaxed">{parrafo}</p>
+          ))}
         </div>
       </div>
     </div>
@@ -270,9 +259,9 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
       <div class="container">
         <SectionHeading
           align="center"
-          eyebrow="Recursos"
-          title="Materiales de orientación"
-          description="Guías y recursos para leer, descargar y compartir."
+          eyebrow={datos.materiales.antetitulo}
+          title={datos.materiales.titulo}
+          description={datos.materiales.descripcion}
           class="mb-12"
         />
 
@@ -281,7 +270,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
             const Tag = m.disponible ? "a" : "div";
             const linkAttrs = m.disponible
               ? {
-                  href: withBase(m.href),
+                  href: withBase(m.archivo),
                   target: "_blank",
                   rel: "noopener noreferrer",
                 }
@@ -299,7 +288,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
               >
                 <div class="mb-2 flex items-center justify-between gap-3">
                   <span class="inline-block text-sm font-semibold text-theme-primary">
-                    {m.format}
+                    {m.formato}
                   </span>
                   {!m.disponible && (
                     <span class="rounded-full bg-theme-surface-hover px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-theme-text-muted">
@@ -313,9 +302,9 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
                     m.disponible && "group-hover:text-theme-primary",
                   ]}
                 >
-                  {m.title}
+                  {m.titulo}
                 </h3>
-                <p class="text-theme-text-secondary leading-relaxed">{m.description}</p>
+                <p class="text-theme-text-secondary leading-relaxed">{m.descripcion}</p>
                 <span
                   class:list={[
                     "inline-block mt-4 font-semibold",
@@ -333,8 +322,8 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
   )}
 
   <CallToActionSection
-    heading="Estamos para escucharte"
-    subheading="Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros."
+    heading={datos.llamadoAccion.titulo}
+    subheading={datos.llamadoAccion.subtitulo}
     secondaryAction={acciones.actividades}
   />
 </Layout>

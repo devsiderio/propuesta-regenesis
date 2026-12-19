@@ -7,55 +7,21 @@ import SectionHeading from "../components/SectionHeading.astro";
 import Icon from "../components/Icon.astro";
 import type { IconName } from "../types/icons";
 import { acciones } from "../lib/acciones";
+import datos from "../data/quienes-somos.json";
 
-interface Pillar {
-  title: string;
-  text: string;
-  icon: IconName;
-  tint: string;
-}
+const tintsByIcon: Record<string, string> = {
+  heart: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200",
+  sparkles: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200",
+  home: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200",
+  sprout: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200",
+  ear: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200",
+  users: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200",
+};
 
-const pillars: Pillar[] = [
-  {
-    title: "Acompañar",
-    text: "Ofrecer escucha, orientación y contención, respetando la historia y los tiempos de cada persona.",
-    icon: "heart",
-    tint: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200",
-  },
-  {
-    title: "Promover el bienestar",
-    text: "Favorecer herramientas que contribuyan al bienestar personal y a la vida cotidiana.",
-    icon: "sparkles",
-    tint: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200",
-  },
-  {
-    title: "Fortalecer vínculos",
-    text: "Reconocer el valor de las redes afectivas, familiares y comunitarias como apoyo.",
-    icon: "home",
-    tint: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200",
-  },
-  {
-    title: "Construir oportunidades",
-    text: "Impulsar la autonomía y la posibilidad de proyectar nuevos caminos de vida.",
-    icon: "sprout",
-    tint: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200",
-  },
-];
+const tintDe = (icono: string) =>
+  tintsByIcon[icono] ?? "bg-theme-primary-lighter/40 text-theme-primary";
 
-const approaches: Pillar[] = [
-  {
-    title: "Escucha y orientación",
-    text: "Generar espacios donde las personas puedan expresar sus inquietudes y conocer opciones de acompañamiento acordes a su situación.",
-    icon: "ear",
-    tint: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200",
-  },
-  {
-    title: "Redes de apoyo",
-    text: "Reconocer la importancia de los vínculos y del entorno comunitario en los procesos personales.",
-    icon: "users",
-    tint: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200",
-  },
-];
+const iconoDe = (icono: string) => icono as IconName;
 ---
 
 <Layout
@@ -63,8 +29,8 @@ const approaches: Pillar[] = [
   description="Conocé Regénesis, una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático."
 >
   <PageHero
-    title="Quiénes somos"
-    description="Regénesis es una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático y adicciones. Creemos que cada persona tiene una historia única y merece ser escuchada, comprendida y acompañada sin prejuicios."
+    title={datos.portada.titulo}
+    description={datos.portada.descripcion}
     image={about}
     imageAlt="Personas de la comunidad de Regénesis compartiendo una cena"
   />
@@ -84,14 +50,12 @@ const approaches: Pillar[] = [
       <div class="max-w-4xl mx-auto text-center">
         <SectionHeading
           align="center"
-          eyebrow="Regénesis"
-          title="Cada historia merece nuevas oportunidades"
-          description="Somos una asociación civil de Rosario, Santa Fe, comprometida con el abordaje de las adicciones y el acompañamiento de las personas que atraviesan situaciones de consumo problemático."
+          eyebrow={datos.presentacion.antetitulo}
+          title={datos.presentacion.titulo}
+          description={datos.presentacion.descripcion}
         />
         <p class="mt-4 text-lg text-theme-text-secondary leading-relaxed">
-          Buscamos promover un espacio de escucha, orientación y contención, donde cada persona
-          pueda sentirse acompañada y encontrar herramientas para transitar su propio proceso, con
-          respeto por su historia y sus tiempos.
+          {datos.presentacion.parrafo}
         </p>
       </div>
     </div>
@@ -103,18 +67,13 @@ const approaches: Pillar[] = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <div>
           <SectionHeading
-            eyebrow="Nuestra historia"
-            title="Un camino que se construye en comunidad"
+            eyebrow={datos.historia.antetitulo}
+            title={datos.historia.titulo}
             class="mb-6"
           />
-          <p class="text-lg text-theme-text-secondary leading-relaxed mb-4">
-            Nuestro nombre representa la posibilidad de un nuevo comienzo: reconocer la propia
-            historia, recuperar la confianza y abrirse a otras oportunidades.
-          </p>
-          <p class="text-lg text-theme-text-secondary leading-relaxed">
-            La historia y el recorrido de la institución siguen creciendo a través del trabajo
-            cotidiano, el compromiso y el vínculo con la comunidad.
-          </p>
+          {datos.historia.parrafos.map((parrafo) => (
+            <p class="text-lg text-theme-text-secondary leading-relaxed mb-4">{parrafo}</p>
+          ))}
         </div>
 
         <!-- Tarjeta-cita con "hojas" inclinadas detrás -->
@@ -135,12 +94,10 @@ const approaches: Pillar[] = [
               “
             </span>
             <figcaption class="text-2xl font-semibold text-theme-text-primary mb-4 -mt-6">
-              ¿Qué nos inspira?
+              {datos.historia.cita.titulo}
             </figcaption>
             <blockquote class="text-lg text-theme-text-secondary leading-relaxed">
-              La convicción de que nadie debería atravesar una situación difícil en soledad y de que
-              el acompañamiento, los vínculos y el acceso a orientación pueden abrir nuevas
-              posibilidades.
+              {datos.historia.cita.texto}
             </blockquote>
           </figure>
         </div>
@@ -165,20 +122,22 @@ const approaches: Pillar[] = [
       <SectionHeading
         tone="on-dark"
         align="center"
-        eyebrow="Nuestro propósito"
-        title="Misión y objetivos"
-        description="Acompañar procesos personales desde una mirada respetuosa, promoviendo el bienestar, los vínculos y la construcción de nuevas oportunidades."
+        eyebrow={datos.mision.antetitulo}
+        title={datos.mision.titulo}
+        description={datos.mision.descripcion}
         class="mb-14"
       />
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {pillars.map((p) => (
+        {datos.mision.pilares.map((pilar) => (
           <article class="card p-7">
-            <div class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${p.tint}`}>
-              <Icon name={p.icon} size="lg" />
+            <div
+              class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${tintDe(pilar.icono)}`}
+            >
+              <Icon name={iconoDe(pilar.icono)} size="lg" />
             </div>
-            <h3 class="text-xl font-bold text-theme-text-primary mb-3">{p.title}</h3>
-            <p class="text-theme-text-secondary leading-relaxed">{p.text}</p>
+            <h3 class="text-xl font-bold text-theme-text-primary mb-3">{pilar.titulo}</h3>
+            <p class="text-theme-text-secondary leading-relaxed">{pilar.texto}</p>
           </article>
         ))}
       </div>
@@ -202,20 +161,22 @@ const approaches: Pillar[] = [
       <div class="max-w-4xl mx-auto">
         <SectionHeading
           align="center"
-          eyebrow="Cómo acompañamos"
-          title="Cada proceso es único"
-          description="Entendemos que cada historia es diferente. Por eso, consideramos fundamental escuchar sin juzgar, respetar los tiempos individuales y reconocer las necesidades particulares de cada persona."
+          eyebrow={datos.acompanamiento.antetitulo}
+          title={datos.acompanamiento.titulo}
+          description={datos.acompanamiento.descripcion}
           class="mb-12"
         />
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {approaches.map((a) => (
+          {datos.acompanamiento.enfoques.map((enfoque) => (
             <div class="card flex h-full flex-col p-8">
-              <div class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${a.tint}`}>
-                <Icon name={a.icon} size="lg" />
+              <div
+                class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${tintDe(enfoque.icono)}`}
+              >
+                <Icon name={iconoDe(enfoque.icono)} size="lg" />
               </div>
-              <h3 class="text-xl font-bold text-theme-text-primary mb-3">{a.title}</h3>
-              <p class="text-theme-text-secondary leading-relaxed">{a.text}</p>
+              <h3 class="text-xl font-bold text-theme-text-primary mb-3">{enfoque.titulo}</h3>
+              <p class="text-theme-text-secondary leading-relaxed">{enfoque.texto}</p>
             </div>
           ))}
         </div>
@@ -224,8 +185,8 @@ const approaches: Pillar[] = [
   </section>
 
   <CallToActionSection
-    heading="Estamos para escucharte"
-    subheading="Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros."
+    heading={datos.llamadoAccion.titulo}
+    subheading={datos.llamadoAccion.subtitulo}
     secondaryAction={acciones.informacion}
   />
 </Layout>

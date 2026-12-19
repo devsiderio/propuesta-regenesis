@@ -235,3 +235,600 @@ content:
             type: select
             options:
               values: [instagram, facebook]
+
+  - name: inicio
+    label: Inicio
+    type: file
+    path: src/data/inicio.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+            required: true
+            description: Texto que aparece debajo de "REGÉNESIS" en la portada.
+
+      - name: sobreNosotros
+        label: Sobre nosotros
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: parrafos
+            label: Párrafos
+            type: text
+            list: true
+            required: true
+            description: Cada párrafo se muestra como un bloque de texto separado.
+
+      - name: queHacemos
+        label: Qué hacemos
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: propuestas
+            label: Propuestas
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: resumen
+                label: Resumen
+                type: text
+                required: true
+              - name: imagen
+                label: Imagen
+                type: select
+                required: true
+                default: acompanamiento
+                options:
+                  values:
+                    - name: acompanamiento
+                      label: Acompañamiento (comunidad)
+                    - name: escucha
+                      label: Escucha y charla
+                    - name: comunidad
+                      label: Taller de oficios
+                description: Foto que acompaña la tarjeta.
+              - name: destino
+                label: Enlace de la tarjeta
+                type: select
+                required: true
+                default: ayuda
+                options:
+                  values:
+                    - name: ayuda
+                      label: Información · Si necesitás ayuda
+                    - name: mision
+                      label: Quiénes somos · Misión y objetivos
+                    - name: actividades
+                      label: Actividades
+                description: Página a la que lleva la tarjeta al hacer clic.
+
+      - name: cambioPosible
+        label: El cambio es posible
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+            required: true
+          - name: parrafos
+            label: Párrafos
+            type: text
+            list: true
+            required: true
+          - name: enlaceWhatsapp
+            label: Texto del enlace de WhatsApp
+            type: string
+            required: true
+            description: Abre WhatsApp con un mensaje de consulta precargado.
+
+      - name: proximasActividades
+        label: Próximas actividades
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: enlace
+            label: Texto del enlace
+            type: string
+            required: true
+            description: Lleva a la página de Actividades.
+
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+            required: true
+
+  - name: quienes-somos
+    label: Quiénes somos
+    type: file
+    path: src/data/quienes-somos.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+
+      - name: presentacion
+        label: Presentación
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: parrafo
+            label: Párrafo
+            type: text
+            required: true
+
+      - name: historia
+        label: Nuestra historia
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: parrafos
+            label: Párrafos
+            type: text
+            list: true
+            required: true
+          - name: cita
+            label: Tarjeta destacada
+            type: object
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: texto
+                label: Texto
+                type: text
+                required: true
+
+      - name: mision
+        label: Misión y objetivos
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: pilares
+            label: Pilares
+            type: object
+            list:
+              min: 1
+              max: 8
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: texto
+                label: Texto
+                type: text
+                required: true
+              - name: icono
+                label: Ícono
+                type: select
+                required: true
+                options:
+                  values:
+                    - name: heart
+                      label: Corazón
+                    - name: sparkles
+                      label: Destellos
+                    - name: home
+                      label: Casa
+                    - name: sprout
+                      label: Brote
+                    - name: ear
+                      label: Escucha
+                    - name: users
+                      label: Personas
+                description: Acompaña el título de la tarjeta con un color asociado.
+
+      - name: acompanamiento
+        label: Cómo acompañamos
+        type: object
+        fields:
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: enfoques
+            label: Formas de acompañar
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: texto
+                label: Texto
+                type: text
+                required: true
+              - name: icono
+                label: Ícono
+                type: select
+                required: true
+                options:
+                  values:
+                    - name: heart
+                      label: Corazón
+                    - name: sparkles
+                      label: Destellos
+                    - name: home
+                      label: Casa
+                    - name: sprout
+                      label: Brote
+                    - name: ear
+                      label: Escucha
+                    - name: users
+                      label: Personas
+                description: Acompaña el título de la tarjeta con un color asociado.
+
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+            required: true
+
+  - name: informacion
+    label: Información
+    type: file
+    path: src/data/informacion.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+
+      - name: ayudaInmediata
+        label: Ayuda inmediata
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: texto
+            label: Texto
+            type: text
+            required: true
+          - name: boton
+            label: Texto del botón
+            type: string
+            required: true
+            description: El botón siempre inicia una llamada al 141.
+
+      - name: consumosProblematicos
+        label: Qué son los consumos problemáticos
+        type: object
+        fields:
+          - name: etiquetaIndice
+            label: Texto en el índice de la página
+            type: string
+            required: true
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: parrafo
+            label: Párrafo
+            type: text
+            required: true
+          - name: tipos
+            label: Tipos de consumo
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: descripcion
+                label: Descripción
+                type: text
+                required: true
+          - name: senalesTitulo
+            label: Título de señales de alerta
+            type: string
+            required: true
+          - name: senalesIntro
+            label: Introducción a las señales de alerta
+            type: text
+            required: true
+          - name: senales
+            label: Señales de alerta
+            type: text
+            list: true
+            required: true
+            description: Cada señal se muestra con una marca de verificación.
+
+      - name: necesitasAyuda
+        label: Si necesitás ayuda
+        type: object
+        fields:
+          - name: etiquetaIndice
+            label: Texto en el índice de la página
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: intro
+            label: Introducción
+            type: text
+            required: true
+          - name: pasos
+            label: Pasos
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: descripcion
+                label: Descripción
+                type: text
+                required: true
+          - name: consulta
+            label: Cierre sobre la consulta
+            type: text
+            required: true
+            description: Si el texto menciona 141, se muestra como enlace telefónico automáticamente.
+
+      - name: familias
+        label: Para familias
+        type: object
+        fields:
+          - name: etiquetaIndice
+            label: Texto en el índice de la página
+            type: string
+            required: true
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: ayudaTitulo
+            label: Título de "Qué te puede ayudar"
+            type: string
+            required: true
+          - name: ayuda
+            label: Qué te puede ayudar
+            type: text
+            list: true
+            required: true
+          - name: evitarTitulo
+            label: Título de "Qué conviene evitar"
+            type: string
+            required: true
+          - name: evitar
+            label: Qué conviene evitar
+            type: text
+            list: true
+            required: true
+          - name: cierreTitulo
+            label: Título del cierre
+            type: string
+            required: true
+          - name: cierreParrafos
+            label: Párrafos del cierre
+            type: text
+            list: true
+            required: true
+
+      - name: materiales
+        label: Materiales de orientación
+        type: object
+        fields:
+          - name: etiquetaIndice
+            label: Texto en el índice de la página
+            type: string
+            required: true
+          - name: antetitulo
+            label: Antetítulo
+            type: string
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: items
+            label: Materiales
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: descripcion
+                label: Descripción
+                type: text
+                required: true
+              - name: archivo
+                label: Ruta del PDF
+                type: string
+                required: true
+                pattern: '^/materiales/.+\.pdf$'
+                description: "Ruta dentro de public/materiales/, por ejemplo /materiales/guia.pdf. La tarjeta se activa cuando el archivo existe en el repositorio."
+              - name: formato
+                label: Formato
+                type: string
+                required: true
+                default: PDF
+                description: Etiqueta que muestra la tarjeta, por ejemplo PDF.
+
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+            required: true
+
+  - name: footer
+    label: Pie de página (footer)
+    type: file
+    path: src/data/footer.json
+    format: json
+    fields:
+      - name: descripcion
+        label: Descripción
+        type: text
+        required: true
+        description: Texto de la columna derecha del pie de página. Los datos de contacto y las redes sociales se editan en "Datos de contacto y redes sociales".

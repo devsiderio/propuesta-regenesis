@@ -2,8 +2,8 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 const DIST = path.resolve("dist");
-const config = await readFile("astro.config.mjs", "utf8");
-const base = config.match(/const base = "([^"]*)"/)?.[1] ?? "";
+const { default: astroConfig } = await import("../astro.config.mjs");
+const base = (astroConfig.base ?? "/").replace(/\/$/, "");
 
 try {
   await readdir(DIST);
