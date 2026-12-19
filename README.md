@@ -262,7 +262,7 @@ Cada actividad es un archivo Markdown dentro de `src/content/actividades/`. Desd
 
 Las actividades próximas incluyen un botón **Agregar a mi calendario** que genera un evento de Google Calendar con fecha, hora, lugar y resumen.
 
-Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el sitio automáticamente.
+Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el sitio automáticamente cuando el CI pasa.
 
 ### Consideraciones
 
@@ -275,9 +275,9 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 
 ## Integración continua
 
-- GitHub Actions publica en GitHub Pages al hacer push a `master` y reconstruye a diario para actualizar el estado de las actividades.
+- GitHub Actions publica en GitHub Pages cuando el CI de `master` termina en verde, y reconstruye a diario para actualizar el estado de las actividades.
 - El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. NIC.ar sólo delega el dominio a un proveedor de DNS (Cloudflare), que es donde se cargan los registros A/AAAA del dominio raíz y el CNAME de `www` hacia `regenesis-asociacion.github.io`.
-- El workflow de CI corre en pull requests y pushes: formato, build y verificación de enlaces internos.
+- El workflow de CI corre en pull requests y pushes: formato (salvo `src/content` y `src/data`, que edita Pages CMS), build y verificación de enlaces internos.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
 
 ### Monitoreo del sitio y del certificado
@@ -294,11 +294,6 @@ Tener en cuenta:
 
 - GitHub puede demorar unos minutos las ejecuciones programadas.
 - En repositorios públicos, GitHub pausa los workflows programados después de 60 días sin actividad en el repositorio; se reactivan desde Actions o con un commit. El deploy diario tiene el mismo comportamiento.
-- Mientras `regenesis.com.ar` no resuelva en DNS (ver [Pendientes](#pendientes)), el monitoreo va a informar la falla en cada revisión.
-
-## Pendientes
-
-- **Verificar el dominio en GitHub Pages.** Se hace con una cuenta _owner_ de la organización: **Organization settings → Pages → Add a domain**, cargar `regenesis.com.ar` y agregar el registro TXT `_github-pages-challenge-regenesis-asociacion.regenesis.com.ar` en el proveedor de DNS (Cloudflare). Cuando propague, _Continue verifying_ → **Verify**. Dejar el TXT de forma permanente. Evita que otra cuenta de GitHub publique un sitio en el dominio.
 
 ## Objetivo
 
