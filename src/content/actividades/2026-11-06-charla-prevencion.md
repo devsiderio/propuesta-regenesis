@@ -21,6 +21,7 @@ gallery:
   - ../../assets/actividades/1000627990-eb9ca8b1eeb6fbea0eae426bf01b0926-28-6-2025-8-55-09-a-m.jpg
 published: true
 ---
+
 En Regenesis, los talleres terapéuticos forman parte fundamental del tratamiento integral de las adicciones, desde un abordaje integral. A través de diferentes actividades individuales y grupales, promovemos el autoconocimiento, la regulación emocional, el desarrollo de habilidades sociales, la creatividad, la autonomía y la construcción de hábitos saludables.
 
 Nuestros espacios incluyen:

@@ -16,4 +16,5 @@ gallery:
   - ../../assets/actividades/45a71bd0-4282-4b8f-8ad4-ec9aedfea904.jpg
 published: true
 ---
+
 En Regenesis consideramos que la capacitación en oficios es una herramienta fundamental dentro del proceso de recuperación de las adicciones y la inclusión sociolaboral. Brindamos espacios de aprendizaje teórico y práctico que les permiten adquirir conocimientos, desarrollar habilidades, descubrir sus capacidades y generar nuevas oportunidades para su futuro. A través de la formación en diferentes oficios, promovemos la responsabilidad, la perseverancia, la autonomía, la autoestima, el trabajo en equipo y la incorporación de hábitos laborales saludables.

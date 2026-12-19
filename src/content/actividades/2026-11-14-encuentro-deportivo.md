@@ -17,6 +17,7 @@ gallery:
   - ../../assets/actividades/habitos-saludables.jpg
 published: true
 ---
+
 El deporte es una herramienta para cuidar el cuerpo, compartir con otros y descubrir nuevas formas de disfrutar sin consumir.
 
 La jornada incluye partidos recreativos, actividades físicas y un cierre compartido. No es necesario tener experiencia deportiva: la idea es participar, moverse y pasarla bien.
