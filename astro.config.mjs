@@ -5,9 +5,11 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-// Sitio publicado en GitHub Pages con dominio propio.
-// Final URL: https://regenesis.com.ar/ (raíz, sin subdirectorio)
-const base = "/";
+// Fork de vista previa: se publica como página de proyecto de GitHub Pages,
+// en un subdirectorio y sin dominio propio. El repo de la asociación usa
+// https://regenesis.com.ar/ con base "/".
+const site = "https://devsiderio.github.io";
+const base = "/propuesta-regenesis";
 
 // Fechas de las actividades para el `lastmod` del sitemap. Se leen los
 // frontmatter acá porque el sitemap se genera al final del build, fuera del
@@ -23,16 +25,22 @@ for (const archivo of await readdir(actividadesDir)) {
   if (slug && fecha) lastmodPorRuta.set(`/actividades/${slug}/`, fecha);
 }
 
+const baseSinBarra = base.replace(/\/$/, "");
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://regenesis.com.ar",
+  site,
   base,
   trailingSlash: "always",
   integrations: [
     sitemap({
       serialize(item) {
         const pathname = new URL(item.url).pathname;
-        const lastmod = lastmodPorRuta.get(pathname);
+        const ruta =
+          baseSinBarra && pathname.startsWith(`${baseSinBarra}/`)
+            ? pathname.slice(baseSinBarra.length)
+            : pathname;
+        const lastmod = lastmodPorRuta.get(ruta);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
