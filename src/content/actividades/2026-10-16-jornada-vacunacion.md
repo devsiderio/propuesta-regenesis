@@ -1,19 +1,17 @@
 ---
-title: "Jornada de vacunación y prevención"
-slug: jornada-vacunacion
+title: Vinculacion Familiar
+slug: vinculacion-familiar
 type: evento
 date: 2026-10-16
-location: "Sede Regénesis, Zona Noroeste, Barrio Belgrano"
+location: Sede Regénesis, Zona Noroeste, Barrio Belgrano
 modality: presencial
-summary: "Recibimos al equipo del Centro de Salud Juan B. Justo para completar el calendario de vacunación y reforzar el cuidado integral."
-cover: ../../assets/actividades/charla-grupo.jpg
-coverAlt: "Equipo de salud y personas del centro durante una jornada de cuidado"
+summary: >-
+  Vinculación sana, son espacios con la familia donde se fortalece y se trata el
+  vinculo 
+cover: ../../assets/actividades/9fc0f3f2-5017-4c46-9080-3d988a0e27c5.jpg
+coverAlt: Equipo de salud y personas del centro durante una jornada de cuidado
 gallery:
-  - ../../assets/actividades/charla-grupo.jpg
-  - ../../assets/actividades/charla-escucha.jpg
+  - ../../assets/actividades/1000324365-623d9f5a3f00ef2ab4c9ea5873264e5d-4-9-2023-10-05-05-p-m.jpg
 published: true
 ---
-
-El acceso a la salud es parte del acompañamiento integral. En esta jornada, el equipo del Centro de Salud Juan B. Justo acercó la vacunación de calendario a la sede de Regénesis.
-
-La propuesta forma parte del trabajo articulado con la comunidad y con los dispositivos de salud, para fortalecer la prevención, el cuidado y el bienestar de cada persona que transita su proceso de recuperación.
+ Consideramos que la familia cumple un rol fundamental en el proceso de recuperación de las adicciones. Promovemos espacios de encuentro, orientación y acompañamiento familiar que favorecen la reconstrucción de los vínculos afectivos, la recuperación de la confianza y el desarrollo de una comunicación saludable. A través de encuentros, actividades recreativas y grupos de familia, brindamos herramientas para fortalecer los vínculos, establecer límites saludables y generar experiencias positivas compartidas
