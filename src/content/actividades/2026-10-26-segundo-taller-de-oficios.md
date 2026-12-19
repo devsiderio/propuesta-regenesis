@@ -1,6 +1,6 @@
 ---
-title: Segundo Taller de Oficios
-slug: segundo-taller
+title: " Talleres de Oficios"
+slug: taller
 type: taller
 date: 2026-11-02
 time: 10:00
