@@ -452,6 +452,11 @@
       outline-offset: -2px;
     }
 
+    &[aria-invalid="true"] {
+      outline: 2px solid var(--color-theme-error);
+      outline-offset: -2px;
+    }
+
     &::placeholder {
       color: var(--color-theme-text-muted);
     }
