@@ -201,8 +201,17 @@ const whatsappBaseUrl = whatsappUrl();
                   autocomplete="email"
                   placeholder="Tu correo electrónico"
                   name="email"
+                  aria-describedby="emailError"
                   required
                 />
+                <p
+                  id="emailError"
+                  class="mt-2 text-sm font-medium text-red-700 dark:text-red-400"
+                  role="alert"
+                  hidden
+                >
+                  Ingresá un correo electrónico válido, por ejemplo nombre@correo.com.
+                </p>
               </div>
 
               <div>
@@ -273,6 +282,7 @@ const whatsappBaseUrl = whatsappUrl();
     const status = document.getElementById("contactFormStatus");
     const nameInput = document.getElementById("name") as HTMLInputElement | null;
     const emailInput = document.getElementById("email") as HTMLInputElement | null;
+    const emailError = document.getElementById("emailError") as HTMLParagraphElement | null;
     const messageInput = document.getElementById("message") as HTMLTextAreaElement | null;
     const fallback = document.getElementById("contactFormFallback") as HTMLAnchorElement | null;
 
@@ -281,6 +291,7 @@ const whatsappBaseUrl = whatsappUrl();
       !status ||
       !nameInput ||
       !emailInput ||
+      !emailError ||
       !messageInput ||
       form.dataset.bound === "true"
     ) {
@@ -292,6 +303,28 @@ const whatsappBaseUrl = whatsappUrl();
     const whatsappBaseUrl = form.dataset.whatsappUrl;
 
     if (!whatsappBaseUrl) return;
+
+    const showEmailError = () => {
+      emailError.hidden = false;
+      emailInput.setAttribute("aria-invalid", "true");
+      emailInput.focus();
+      status.textContent = "";
+      if (fallback) fallback.classList.add("hidden");
+    };
+
+    const clearEmailError = () => {
+      emailError.hidden = true;
+      emailInput.removeAttribute("aria-invalid");
+    };
+
+    emailInput.addEventListener("invalid", (event) => {
+      event.preventDefault();
+      showEmailError();
+    });
+
+    emailInput.addEventListener("input", () => {
+      if (emailInput.validity.valid) clearEmailError();
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
